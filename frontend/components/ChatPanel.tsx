@@ -89,8 +89,7 @@ export function ChatPanel() {
       {/* Floating launcher */}
       <button
         onClick={() => setOpen((o) => !o)}
-        className="fixed bottom-5 right-5 z-50 flex items-center gap-2 rounded-full px-4 py-3 text-sm font-semibold text-white shadow-lg transition hover:scale-105"
-        style={{ background: "linear-gradient(135deg, #4f46e5, #6366f1)" }}
+        className="fixed bottom-5 right-5 z-50 flex items-center gap-2 rounded-full px-4 py-3 text-sm font-semibold text-white shadow-lg gradient-btn transition hover:scale-105"
         aria-label="Open guidance chat"
       >
         <Sparkles size={16} /> {open ? "Close" : "Ask"}
@@ -100,7 +99,7 @@ export function ChatPanel() {
         <div className="fixed bottom-20 right-5 z-50 flex h-[70vh] w-[min(92vw,400px)] flex-col overflow-hidden rounded-2xl border bg-[var(--panel)] shadow-2xl" style={{ borderColor: "var(--line)" }}>
           <div className="flex items-center justify-between border-b px-4 py-3" style={{ borderColor: "var(--line)" }}>
             <div className="flex items-center gap-2 font-grotesk font-bold">
-              <Sparkles size={16} style={{ color: "#6366f1" }} /> Career Guidance
+              <Sparkles size={16} style={{ color: "var(--brand)" }} /> Career Guidance
             </div>
             <button onClick={() => setOpen(false)} aria-label="Close chat">
               <X size={18} style={{ color: "var(--mut)" }} />
@@ -114,7 +113,7 @@ export function ChatPanel() {
                   className="max-w-[85%] rounded-2xl px-3 py-2"
                   style={
                     m.role === "user"
-                      ? { background: "linear-gradient(135deg,#4f46e5,#6366f1)", color: "white" }
+                      ? { background: "linear-gradient(135deg, #4f46e5, #6366f1)", color: "white" }
                       : { background: "var(--bg)", border: "1px solid var(--line)" }
                   }
                 >
@@ -131,9 +130,9 @@ export function ChatPanel() {
                           href={s.url ?? "#"}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-1 rounded-md bg-black/5 px-1.5 py-0.5 text-[10px] text-[var(--mut)] hover:bg-black/10"
+                          className="inline-flex items-center gap-1 rounded-md bg-black/5 px-1.5 py-0.5 text-xs text-[var(--mut)] hover:bg-black/10"
                         >
-                          {s.title || s.type} <ExternalLink size={9} />
+                          {s.title || s.type} <ExternalLink size={12} />
                         </a>
                       ))}
                     </div>
@@ -156,14 +155,13 @@ export function ChatPanel() {
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && send()}
               placeholder="Ask about careers, colleges, exams…"
-              className="flex-1 rounded-xl border px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#6366f1]"
-              style={{ borderColor: "var(--line)", background: "var(--bg)" }}
+              aria-label="Your question"
+              className="field min-w-0 flex-1"
             />
             <button
               onClick={send}
               disabled={loading || !input.trim()}
-              className="rounded-xl p-2 text-white disabled:opacity-50"
-              style={{ background: "linear-gradient(135deg,#4f46e5,#6366f1)" }}
+              className="btn btn-primary w-10 px-0"
               aria-label="Send"
             >
               <Send size={16} />

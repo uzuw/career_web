@@ -32,22 +32,21 @@ export function CollegeBrowser({ colleges }: { colleges: College[] }) {
 
   return (
     <div>
-      <div className="sticky top-[60px] z-30 -mx-5 mb-5 border-b bg-[var(--bg)]/85 px-5 py-3 backdrop-blur" style={{ borderColor: "var(--line)" }}>
+      <div className="z-30 -mx-5 mb-5 border-b px-5 py-3 backdrop-blur-md sm:sticky sm:top-[66px]" style={{ background: "color-mix(in srgb, var(--bg) 85%, transparent)", borderColor: "var(--line)" }}>
         <div className="relative mb-3">
           <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: "var(--mut)" }} />
           <input
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="Search colleges or districts…"
-            className="w-full rounded-xl border py-2.5 pl-9 pr-3 text-sm"
-            style={{ borderColor: "var(--line)", background: "var(--panel)" }}
+            className="field w-full pl-9"
           />
         </div>
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
-          <select value={province} onChange={(e) => setProvince(e.target.value)} className="rounded-lg border px-3 py-2 text-sm" style={{ borderColor: "var(--line)", background: "var(--panel)" }}>
+          <select value={province} onChange={(e) => setProvince(e.target.value)} className="field">
             {provinces.map((p) => <option key={p} value={p}>{p === "All" ? "All provinces" : p}</option>)}
           </select>
-          <select value={aff} onChange={(e) => setAff(e.target.value)} className="rounded-lg border px-3 py-2 text-sm" style={{ borderColor: "var(--line)", background: "var(--panel)" }}>
+          <select value={aff} onChange={(e) => setAff(e.target.value)} className="field">
             {affiliations.map((a) => <option key={a} value={a}>{a === "All" ? "All affiliations" : a}</option>)}
           </select>
           <span className="text-sm" style={{ color: "var(--mut)" }}>Showing {Math.min(visible, filtered.length)} of {filtered.length}</span>
@@ -65,8 +64,7 @@ export function CollegeBrowser({ colleges }: { colleges: College[] }) {
             <div className="mt-6 text-center">
               <button
                 onClick={() => setVisible((v) => v + PAGE)}
-                className="rounded-xl border px-6 py-2.5 text-sm font-semibold transition hover:border-brand"
-                style={{ borderColor: "var(--line)" }}
+                className="btn"
               >
                 Show more ({filtered.length - visible} left)
               </button>

@@ -11,10 +11,9 @@ const config: Config = {
     extend: {
       colors: {
         brand: {
-          DEFAULT: "#6366f1",
+          DEFAULT: "rgb(var(--brand-rgb) / <alpha-value>)",
           deep: "#4f46e5",
         },
-        ink: "#0f1728",
       },
       fontFamily: {
         grotesk: ["var(--font-grotesk)", "ui-sans-serif", "system-ui", "sans-serif"],

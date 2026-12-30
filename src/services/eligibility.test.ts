@@ -26,6 +26,7 @@ describe("eligibility service", () => {
     const r = await checkEligibility({ stream: "Science", subjectCombo: "Sci+Math", gpa: 1.5 });
     expect(r.eligibleCareers.length).toBe(0);
     expect(r.ineligibleCareers.length).toBeGreaterThan(0);
+    expect(r.colleges).toEqual([]);
   });
 
   it("excludes Sci+Bio careers when subjectCombo is Sci+Math", async () => {

@@ -26,7 +26,7 @@ export function CareerBrowser({ careers }: { careers: Career[] }) {
 
   return (
     <div>
-      <div className="sticky top-[60px] z-30 -mx-5 mb-5 border-b bg-[var(--bg)]/85 px-5 py-3 backdrop-blur" style={{ borderColor: "var(--line)" }}>
+      <div className="z-30 -mx-5 mb-5 border-b px-5 py-3 backdrop-blur-md sm:sticky sm:top-[65px]" style={{ background: "color-mix(in srgb, var(--bg) 85%, transparent)", borderColor: "var(--line)" }}>
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
           <div className="relative flex-1">
             <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: "var(--mut)" }} />
@@ -34,14 +34,12 @@ export function CareerBrowser({ careers }: { careers: Career[] }) {
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder="Search careers…"
-              className="w-full rounded-xl border py-2.5 pl-9 pr-3 text-sm"
-              style={{ borderColor: "var(--line)", background: "var(--panel)" }}
+              className="field w-full pl-9"
             />
           </div>
           <button
             onClick={() => setSort(sort === "popular" ? "name" : "popular")}
-            className="flex items-center gap-1.5 rounded-xl border px-3.5 py-2.5 text-sm font-semibold transition hover:border-brand"
-            style={{ borderColor: "var(--line)" }}
+            className="btn"
           >
             <ArrowUpDown size={15} /> {sort === "popular" ? "Popular first" : "A–Z"}
           </button>

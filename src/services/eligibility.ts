@@ -48,9 +48,8 @@ export async function checkEligibility(q: EligibilityQuery) {
   });
 
   // Colleges offering the eligible careers
-  let collegeFilter: any = {};
   const eligibleSlugs = careerMatches.filter((m) => m.gpaEligible).map((m) => m.slug);
-  if (eligibleSlugs.length) collegeFilter.programs = { $in: eligibleSlugs };
+  const collegeFilter: any = { programs: { $in: eligibleSlugs } }; // no eligible careers = no colleges
   if (q.district) collegeFilter.district = q.district;
   if (q.province) collegeFilter.province = q.province;
 

@@ -37,10 +37,9 @@ export function CorpusUpdateButton({ slug, name }: { slug: string; name: string 
       {!open ? (
         <button
           onClick={() => setOpen(true)}
-          className="flex items-center gap-1.5 rounded-xl border px-4 py-2.5 text-sm font-semibold transition hover:border-brand"
-          style={{ borderColor: "var(--line)" }}
+          className="btn"
         >
-          <Flag size={15} style={{ color: "var(--brand)" }} /> Update our corpus
+          <Flag size={15} style={{ color: "var(--brand)" }} /> Suggest a correction
         </button>
       ) : (
         <div className="bento p-4">
@@ -50,14 +49,14 @@ export function CorpusUpdateButton({ slug, name }: { slug: string; name: string 
             onChange={(e) => setNote(e.target.value)}
             rows={3}
             placeholder="e.g. tuition is NPR 1.2M total; new campus opened in Bhaktapur…"
-            className="mt-2 w-full rounded-lg border px-3 py-2 text-sm"
-            style={{ borderColor: "var(--line)", background: "var(--panel)" }}
+            aria-label="Your correction"
+            className="field mt-2 h-auto w-full py-2"
           />
           <div className="mt-2 flex items-center gap-2">
-            <button onClick={submit} disabled={status === "sending"} className="gradient-btn flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-semibold text-white disabled:opacity-60">
+            <button onClick={submit} disabled={status === "sending"} className="btn btn-primary">
               {status === "done" ? <Check size={15} /> : <Send size={15} />} {status === "done" ? "Sent" : "Submit"}
             </button>
-            <button onClick={() => setOpen(false)} className="rounded-lg px-3 py-2 text-sm font-medium" style={{ color: "var(--mut)" }}>Cancel</button>
+            <button onClick={() => setOpen(false)} className="btn">Cancel</button>
             {status === "error" && <span className="text-sm text-red-500">Failed — try again</span>}
           </div>
           <p className="mt-2 text-xs" style={{ color: "var(--mut)" }}>Public-source data can go stale. Your note goes to our review queue.</p>

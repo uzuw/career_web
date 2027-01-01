@@ -3,10 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { MapPin, Search, Satellite, Map as MapIcon } from "lucide-react";
 import type { College } from "@/lib/api";
-
-const palette: Record<string, string> = {
-  TU: "#1d4ed8", KU: "#0e7490", PU: "#9333ea", AFU: "#15803d", MU: "#be123c", Foreign: "#b45309", Other: "#475569",
-};
+import { affiliationColor } from "@/lib/affiliation";
 
 const NEPAL_CENTER: [number, number] = [28.3949, 84.124];
 
@@ -52,24 +49,24 @@ export function CollegeMap({ colleges }: { colleges: College[] }) {
 
   return (
     <div>
-      <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center">
-        <div className="relative flex-1">
+      <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
+        <div className="relative sm:basis-full lg:flex-1 lg:basis-0">
           <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: "var(--mut)" }} />
-          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search colleges or districts…" className="w-full rounded-xl border py-2.5 pl-9 pr-3 text-sm" style={{ borderColor: "var(--line)", background: "var(--panel)" }} />
+          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search colleges or districts…" className="field w-full pl-9" />
         </div>
-        <select value={province} onChange={(e) => setProvince(e.target.value)} className="rounded-lg border px-3 py-2 text-sm" style={{ borderColor: "var(--line)", background: "var(--panel)" }}>
+        <select value={province} onChange={(e) => setProvince(e.target.value)} className="field">
           {provinces.map((p) => <option key={p} value={p}>{p === "All" ? "All provinces" : p}</option>)}
         </select>
-        <select value={aff} onChange={(e) => setAff(e.target.value)} className="rounded-lg border px-3 py-2 text-sm" style={{ borderColor: "var(--line)", background: "var(--panel)" }}>
+        <select value={aff} onChange={(e) => setAff(e.target.value)} className="field">
           {affiliations.map((a) => <option key={a} value={a}>{a === "All" ? "All affiliations" : a}</option>)}
         </select>
 
         {/* map / satellite toggle */}
-        <div className="flex overflow-hidden rounded-lg border" style={{ borderColor: "var(--line)" }}>
-          <button onClick={() => setSatellite(false)} className={`flex items-center gap-1 px-3 py-2 text-sm font-medium transition ${!satellite ? "text-white" : ""}`} style={!satellite ? { background: "var(--brand)" } : { background: "var(--panel)", color: "var(--mut)" }}>
+        <div className="flex h-10 overflow-hidden rounded-xl border" style={{ borderColor: "var(--line)" }}>
+          <button onClick={() => setSatellite(false)} aria-pressed={!satellite} className={`flex flex-1 items-center justify-center gap-1.5 px-3 text-sm font-medium transition ${!satellite ? "bg-brand-deep text-white" : "bg-[var(--panel)] text-[var(--mut)] hover:text-[var(--ink)]"}`}>
             <MapIcon size={14} /> Map
           </button>
-          <button onClick={() => setSatellite(true)} className={`flex items-center gap-1 px-3 py-2 text-sm font-medium transition ${satellite ? "text-white" : ""}`} style={satellite ? { background: "var(--brand)" } : { background: "var(--panel)", color: "var(--mut)" }}>
+          <button onClick={() => setSatellite(true)} aria-pressed={satellite} className={`flex flex-1 items-center justify-center gap-1.5 px-3 text-sm font-medium transition ${satellite ? "bg-brand-deep text-white" : "bg-[var(--panel)] text-[var(--mut)] hover:text-[var(--ink)]"}`}>
             <Satellite size={14} /> Satellite
           </button>
         </div>
@@ -77,19 +74,19 @@ export function CollegeMap({ colleges }: { colleges: College[] }) {
         <span className="text-sm" style={{ color: "var(--mut)" }}>{filtered.length} shown</span>
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-3">
-        <div className="bento h-[72vh] overflow-hidden p-0 lg:col-span-2">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+        <div className="bento isolate h-[72vh] overflow-hidden p-0 lg:col-span-2">
           <MapView colleges={filtered} selected={selected} onSelect={setSelected} satellite={satellite} L={L} />
         </div>
         <div className="bento h-[72vh] overflow-auto p-3">
-          <div className="font-grotesk text-sm font-bold mb-2">Colleges on map</div>
+          <div className="mb-2 font-grotesk text-sm font-bold">Colleges on map</div>
           <ul className="space-y-1">
             {filtered.map((c) => (
               <li key={c.slug}>
                 <button onClick={() => setSelected(c.slug)} className={`flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-sm transition hover:bg-[var(--surface)] ${selected === c.slug ? "bg-[var(--surface)]" : ""}`}>
-                  <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: palette[c.affiliation ?? "Other"] ?? palette.Other }} />
+                  <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: affiliationColor(c.affiliation) }} />
                   <span className="flex-1 truncate">{c.name}</span>
-                  <span className="text-[11px]" style={{ color: "var(--mut)" }}>{c.district ?? ""}</span>
+                  <span className="text-xs" style={{ color: "var(--mut)" }}>{c.district ?? ""}</span>
                 </button>
               </li>
             ))}
@@ -136,17 +133,17 @@ function MapView({ colleges, selected, onSelect, satellite, L }: { colleges: Col
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !L) return;
-    map.eachLayer((l: any) => { if (l instanceof L.Marker) map.removeLayer(l); });
+    map.eachLayer((l: any) => { if (l instanceof L.CircleMarker) map.removeLayer(l); });
     markersRef.current = {};
     const bounds: [number, number][] = [];
     for (const c of colleges) {
       if (typeof c.lat !== "number" || typeof c.lng !== "number") continue;
-      const color = palette[c.affiliation ?? "Other"] ?? palette.Other;
+      const color = affiliationColor(c.affiliation);
       const marker = L.circleMarker([c.lat, c.lng], {
         radius: c.slug === selected ? 9 : 6,
         color, fillColor: color, fillOpacity: 0.85, weight: 2,
       }).addTo(map);
-      marker.bindPopup(`<div style="min-width:180px"><div style="font-weight:700;margin-bottom:4px">${c.name}</div><div style="font-size:12px;color:#555">${[c.district, c.province, c.affiliation].filter(Boolean).join(" · ")}</div><div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap"><a href="/colleges/${c.slug}" style="color:#4f46e5;font-size:12px">View →</a><a href="https://www.google.com/maps/search/?api=1&query=${c.lat},${c.lng}" target="_blank" rel="noreferrer" style="color:#4285F4;font-size:12px">Google Maps</a><a href="https://maps.apple.com/?q=${encodeURIComponent(c.name)}&ll=${c.lat},${c.lng}" target="_blank" rel="noreferrer" style="color:#555;font-size:12px">Apple Maps</a></div></div>`);
+      marker.bindPopup(`<div style="min-width:180px"><div style="font-weight:700;margin-bottom:4px">${c.name}</div><div style="font-size:12px;color:#555">${[c.district, c.province, c.affiliation].filter(Boolean).join(" · ")}</div><div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap"><a href="/colleges/${c.slug}" style="color:#4f46e5;font-size:12px">View →</a><a href="https://www.google.com/maps/search/?api=1&query=${c.lat},${c.lng}" target="_blank" rel="noreferrer" style="color:#4f46e5;font-size:12px">Google Maps</a><a href="https://maps.apple.com/?q=${encodeURIComponent(c.name)}&ll=${c.lat},${c.lng}" target="_blank" rel="noreferrer" style="color:#555;font-size:12px">Apple Maps</a></div></div>`);
       marker.on("click", () => onSelect(c.slug));
       markersRef.current[c.slug] = marker;
       bounds.push([c.lat, c.lng]);

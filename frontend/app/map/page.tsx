@@ -1,5 +1,6 @@
 import { MapPin } from "lucide-react";
 import { api } from "@/lib/api";
+import { LoadError } from "@/components/LoadError";
 import { CollegeMap } from "@/components/CollegeMap";
 
 export const revalidate = 3600; // corpus changes rarely — serve stale, revalidate hourly
@@ -11,10 +12,10 @@ export default async function MapPage() {
   return (
     <div className="mx-auto max-w-6xl px-5 py-8">
       <h1 className="font-grotesk text-3xl font-bold tracking-tight">College map</h1>
-      <p className="mt-1 text-[15px]" style={{ color: "var(--mut)" }}>Every college plotted by location. Filter by province or affiliation; tap a marker for details.</p>
+      <p className="mt-1 text-base" style={{ color: "var(--mut)" }}>Every college plotted by location. Filter by province or affiliation; tap a marker for details.</p>
 
       {colleges.length === 0 ? (
-        <p className="mt-8 text-sm" style={{ color: "var(--mut)" }}>Could not reach the API. Start it with <code>npm run dev</code> in the backend folder.</p>
+        <LoadError what="the college map" />
       ) : (
         <div className="mt-5">
           <CollegeMap colleges={colleges} />

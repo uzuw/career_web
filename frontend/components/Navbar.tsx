@@ -33,7 +33,7 @@ export function Navbar() {
           </span>
           <span className="leading-tight">
             <span className="block font-grotesk text-lg font-bold tracking-tight">Mero<span className="text-brand">Bhawishya</span></span>
-            <span className="hidden text-xs sm:block font-medium" style={{ color: "var(--mut)" }}>shaping future of every nepali sprout</span>
+            <span className="hidden text-xs sm:block lg:hidden xl:block font-medium" style={{ color: "var(--mut)" }}>shaping future of every nepali sprout</span>
           </span>
         </Link>
 

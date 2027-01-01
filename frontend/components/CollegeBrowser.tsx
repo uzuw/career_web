@@ -32,7 +32,7 @@ export function CollegeBrowser({ colleges }: { colleges: College[] }) {
 
   return (
     <div>
-      <div className="z-30 -mx-5 mb-5 border-b px-5 py-3 backdrop-blur-md sm:sticky sm:top-[66px]" style={{ background: "color-mix(in srgb, var(--bg) 85%, transparent)", borderColor: "var(--line)" }}>
+      <div className="z-30 -mx-5 mb-5 border-b px-5 py-3 backdrop-blur-md sm:sticky sm:top-[65px]" style={{ background: "color-mix(in srgb, var(--bg) 85%, transparent)", borderColor: "var(--line)" }}>
         <div className="relative mb-3">
           <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: "var(--mut)" }} />
           <input
